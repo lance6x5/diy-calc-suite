@@ -1,7 +1,33 @@
 import { describe, it, expect } from 'vitest';
 import { ceilSafe, ceilTo, num, safeDiv } from './math.js';
 import { toDisplay, fromDisplay } from './units.js';
-import { lineCost, totalCost, aggregateEntries, parseBackup, buildEntry } from './shopping.js';
+import { lineCost, totalCost, aggregateEntries, parseBackup, buildEntry, itemKey, checkedCount, quickTake, listToText } from './shopping.js';
+
+describe('shopping list extras', () => {
+  const list = [
+    { label: 'Paint, gallon', unit: 'gal', qty: 2, cost: 70 },
+    { label: 'Paint, quart', unit: 'qt', qty: 1, cost: null }
+  ];
+  it('keys and counts ticked-off lines', () => {
+    expect(itemKey(list[0])).toBe('Paint, gallon|gal');
+    expect(checkedCount(list, { 'Paint, gallon|gal': true })).toBe(1);
+    expect(checkedCount(list, undefined)).toBe(0);
+  });
+  it('summarises only the items you need', () => {
+    expect(quickTake([{ qty: 2, unit: 'gal' }, { qty: 0, unit: 'qt' }])).toBe('2 gal');
+    expect(quickTake([{ qty: 1, unit: 'a' }, { qty: 2, unit: 'b' }, { qty: 3, unit: 'c' }])).toBe('1 a + 2 b + 1 more');
+    expect(quickTake([{ qty: 0, unit: 'x' }])).toBe('');
+  });
+  it('writes a plain-text list with ticks and a total', () => {
+    const text = listToText('Bedroom', list, { 'Paint, quart|qt': true });
+    expect(text).toBe('Bedroom: shopping list\n[ ] 2 gal, Paint, gallon ($70.00)\n[x] 1 qt, Paint, quart\nEstimated total: $70.00');
+    expect(listToText('Empty', [], {})).toBe('Empty: shopping list');
+  });
+  it('keeps ticked-off state through a backup round trip', () => {
+    const b = parseBackup({ app: 'diy-calc-suite', projects: [{ id: 'p', name: 'X', entries: [], checked: { 'A|x': true } }] });
+    expect(b.projects[0].checked).toEqual({ 'A|x': true });
+  });
+});
 
 describe('math helpers', () => {
   it('ceilSafe ignores float noise', () => {

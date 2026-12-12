@@ -15,7 +15,7 @@ More apps: https://lance6x5.github.io/
 ## Features
 
 - **Six calculators**, one tab each:
-  1. **Paint**: multiple walls, minus doors/windows, number of coats, coverage per gallon (default 350 sq ft, editable). Outputs gallons + quarts (or 4 L + 1 L cans in metric).
+  1. **Paint**: multiple walls (or a whole room at once), minus doors/windows, number of coats, coverage per gallon (default 350 sq ft, editable). Outputs gallons + quarts (or 4 L + 1 L cans in metric).
   2. **Deck boards**: deck size, board width/length, gap, waste factor. Outputs boards plus joists at 12/16/24 in on-center.
   3. **Concrete**: slab, round footings (cylinder) or solid steps. Outputs cu ft / cu yd (or m³), plus 40/60/80 lb bag counts.
   4. **Drywall**: room size, optional ceiling, 4×8 or 4×12 sheets. Outputs sheets, screws, joint compound and tape.
@@ -26,7 +26,8 @@ More apps: https://lance6x5.github.io/
 - Every result is **rounded up to whole purchasable units**, and the exact value is shown too.
 - A **"How this is calculated"** section on every calculator.
 - **Projects**: save named projects (e.g. "Basement drywall") that bundle several calculator results into one shopping list. Projects are stored in IndexedDB.
-- **Printable shopping list** with print-friendly CSS.
+- **Tool board** home page: every calculator on a pegboard, with what your saved numbers currently say to buy.
+- **Printable shopping list** with print-friendly CSS. Tick items off in the store (remembered on this device) or copy the list as text.
 - **Export / Import** of all data as JSON, plus **Reset all data** with a confirmation step.
 - Light and dark mode, responsive down to 375 px, keyboard accessible.
 
@@ -95,7 +96,7 @@ To cut a release: update `version` in `package.json`, move the `Unreleased` note
 
 ## Branding
 
-The logo is `public/logo.svg` (mark plus wordmark), and the mark on its own is `public/logo-mark.svg`. The favicon, `apple-touch-icon.png` and the PWA icons (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`) are rendered from the mark. The brand palette (blueprint blue `#1b4f8a` and tape-measure yellow `#f5b400`) is defined as CSS variables in `src/styles.css`, with light and dark variants.
+The logo is `public/logo.svg` (mark plus wordmark), and the mark on its own is `public/logo-mark.svg`. The favicon, `apple-touch-icon.png` and the PWA icons (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`) are rendered from the mark. The mark is a safety-orange framing square and a carpenter's pencil on a steel pegboard. The look is "the home workshop": a pegboard wall for the tool board, plywood boards for the working area, stencilled headings in Saira Stencil One, interface text in Overpass, safety orange (`#ff7417`) for actions, steel grey (`#3d444b`) and plywood tan. All colours are semantic CSS variables in `src/styles.css`, with a daylight theme and a night-under-the-work-lamp dark theme. The fonts are self-hosted in `src/fonts/`; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Feedback & issues
 

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
-/** Read the current hash route as a path like "/paint" (defaults to "/paint"). */
+/** Read the current hash route as a path like "/paint" (defaults to "/", the tool board). */
 function currentPath() {
   const h = window.location.hash.replace(/^#/, '');
-  return h && h.startsWith('/') ? h : '/paint';
+  return h && h.startsWith('/') ? h : '/';
 }
 
 /** React hook returning the current hash path, updating on navigation. */

@@ -1,5 +1,22 @@
 import { describe, it, expect } from 'vitest';
-import { calculate, present, gallonsAndQuarts, metricCans, defaults } from './calc.js';
+import { calculate, present, gallonsAndQuarts, metricCans, defaults, wallsFromRoom } from './calc.js';
+
+describe('paint room shortcut', () => {
+  it('turns a room size into four walls', () => {
+    expect(wallsFromRoom(12, 10, 8)).toEqual([
+      { length: 12, height: 8 },
+      { length: 10, height: 8 },
+      { length: 12, height: 8 },
+      { length: 10, height: 8 }
+    ]);
+  });
+  it('gives the same area as entering the walls by hand', () => {
+    expect(calculate({ ...defaults, walls: wallsFromRoom(12, 10, 8) }).grossArea).toBe(352);
+  });
+  it('treats bad sizes as zero', () => {
+    expect(wallsFromRoom(-3, 'x', 8)[0]).toEqual({ length: 0, height: 8 });
+  });
+});
 
 describe('paint calculate', () => {
   it('computes areas and gallons for a single wall', () => {

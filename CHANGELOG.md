@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-11
+
+### Changed
+- A new look: the home workshop. The calculators hang on a pegboard wall, the working area is a sheet of plywood with its ply layers showing along the edge, headings are stencilled, actions are safety orange and answers are pencilled onto the wood. By day it is a bright workshop; in dark mode it is the same bench at night under a work lamp.
+- New logo: a framing square and a carpenter's pencil on a steel pegboard (replaces the tape-measure mark). The app icons match.
+- Self-hosted fonts (Saira Stencil One for headings, Overpass for everything else), so the app still works fully offline and never loads fonts from the internet.
+- The app now opens on the tool board, which shows every calculator and what your saved numbers currently say to buy. Old links such as `#/paint` still go straight to that calculator.
+- "What to buy" now comes first on each calculator, with the working (areas, exact amounts) underneath. Items you don't need are marked "none needed" instead of showing a 0 with a price box.
+- Price boxes start empty instead of showing 0.
+- On wide screens the results stay in view while you scroll through the inputs.
+- On phones a bar at the bottom of the screen shows what to buy while you type, with a button that jumps to the full list.
+- After "Add to shopping list" you get a link straight to that project's list. A missing project name is pointed out next to the field.
+- Clearer empty states for Projects and for an empty project, with links to the calculators.
+- Typing a negative number now explains that it counts as 0.
+- Importing a file that isn't valid JSON gives a plain explanation instead of a parser error.
+- Confirmation prompts can be cancelled with Escape, and focus returns to the button you started from.
+- Icons are drawn as one consistent set (no more text symbols for remove, back or checkboxes).
+
+### Added
+- Tick items off the shopping list in the store. Ticks are remembered on this device, the list shows how many items are in the cart, and "Untick all" starts again. Ticks are included in backups.
+- "Copy as text" on a project's shopping list, for pasting into a message or your notes.
+- Paint: "Whole room at once" sets up all four walls from a room's length, width and height.
+
 ## [1.4.1] - 2026-12-02
 
 ### Security

@@ -76,3 +76,40 @@ export function parseBackup(data) {
     projects
   };
 }
+
+/** Key used to remember a ticked-off shopping-list line (the same key aggregateEntries groups by). */
+export function itemKey(item) {
+  return `${item.label}|${item.unit}`;
+}
+
+/** Count how many aggregated lines are ticked off in a project's `checked` map. */
+export function checkedCount(items, checked) {
+  return items.filter((it) => checked?.[itemKey(it)]).length;
+}
+
+/**
+ * Short "what to buy" line for a calculator result, e.g. "2 gal + 1 qt".
+ * Only items actually needed (qty > 0) are listed; returns '' when nothing is needed.
+ */
+export function quickTake(items, format = (n) => String(n), max = 2) {
+  const needed = (items || []).filter((it) => it.qty > 0);
+  const shown = needed.slice(0, max).map((it) => `${format(it.qty)} ${it.unit}`);
+  if (needed.length > max) shown.push(`${needed.length - max} more`);
+  return shown.join(' + ');
+}
+
+/**
+ * Plain-text shopping list for pasting into a message or notes app.
+ * Ticked-off lines are marked [x], the rest [ ].
+ */
+export function listToText(name, items, checked, { format = (n) => String(n), money = (n) => `$${n.toFixed(2)}` } = {}) {
+  const lines = [`${name}: shopping list`];
+  for (const it of items) {
+    const box = checked?.[itemKey(it)] ? '[x]' : '[ ]';
+    const cost = it.cost != null ? ` (${money(it.cost)})` : '';
+    lines.push(`${box} ${format(it.qty)} ${it.unit}, ${it.label}${cost}`);
+  }
+  const total = items.reduce((s, it) => (it.cost != null ? (s || 0) + it.cost : s), null);
+  if (total != null) lines.push(`Estimated total: ${money(total)}`);
+  return lines.join('\n');
+}

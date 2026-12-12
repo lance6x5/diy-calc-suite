@@ -1,26 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 160" role="img" aria-label="Measure Twice: cut once, buy right">
   <style>
-    .wordmark { fill: #2f6db5; }
-    .tagline { fill: #6b7a90; }
+    .wordmark { fill: #2c3237; }
+    .tagline { fill: #5f4f3d; }
     @media (prefers-color-scheme: dark) {
-      .wordmark { fill: #6ea8ff; }
-      .tagline { fill: #a7b4c7; }
+      .wordmark { fill: #f0e6d6; }
+      .tagline { fill: #c3b5a1; }
     }
   </style>
   <g transform="scale(0.3125)">
-    <rect width="512" height="512" rx="104" fill="#1b4f8a"/>
-    <circle cx="210" cy="244" r="126" fill="#f5b400"/>
-    <circle cx="210" cy="244" r="58" fill="#1b4f8a"/>
-    <circle cx="210" cy="244" r="20" fill="#f5b400"/>
-    <rect x="210" y="318" width="224" height="52" fill="#ffd54a"/>
-    <g stroke="#14213d" stroke-width="6" stroke-linecap="round">
-      <line x1="250" y1="322" x2="250" y2="346"/><line x1="275" y1="322" x2="275" y2="336"/>
-      <line x1="300" y1="322" x2="300" y2="346"/><line x1="325" y1="322" x2="325" y2="336"/>
-      <line x1="350" y1="322" x2="350" y2="346"/><line x1="375" y1="322" x2="375" y2="336"/>
-      <line x1="400" y1="322" x2="400" y2="346"/>
+    <rect width="512" height="512" rx="104" fill="#3d444b"/>
+    <circle cx="128" cy="96" r="15" fill="#2a2f34"/>
+    <circle cx="384" cy="96" r="15" fill="#2a2f34"/>
+    <circle cx="128" cy="416" r="15" fill="#2a2f34"/>
+    <circle cx="384" cy="416" r="15" fill="#2a2f34"/>
+    <path d="M150 112h64v226h176v64H150z" fill="#ff7417"/>
+    <path d="M150 392h240v10H150z" fill="#c45208"/>
+    <g transform="rotate(-38 330 200)">
+      <rect x="236" y="176" width="190" height="48" rx="6" fill="#e6cfa6"/>
+      <rect x="236" y="176" width="190" height="10" fill="#f3e6cf"/>
+      <path d="M426 176l46 24-46 24z" fill="#c19763"/>
+      <path d="M458 193l14 7-14 7z" fill="#2c2b2e"/>
     </g>
-    <rect x="428" y="300" width="20" height="88" rx="5" fill="#e8eef6"/>
   </g>
-  <text x="184" y="82" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="64" font-weight="800" class="wordmark" fill="#2f6db5">Measure Twice</text>
-  <text x="186" y="126" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="500" class="tagline" fill="#8a96a8">Cut once. Buy right.</text>
+  <text x="184" y="84" font-family="'Saira Stencil One', 'Arial Black', 'Segoe UI', sans-serif" font-size="62" class="wordmark" fill="#2c3237">Measure Twice</text>
+  <text x="186" y="126" font-family="Overpass, 'Segoe UI', system-ui, sans-serif" font-size="28" font-weight="600" class="tagline" fill="#5f4f3d">Cut once. Buy right.</text>
 </svg>

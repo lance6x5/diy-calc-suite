@@ -20,6 +20,19 @@ export const defaults = {
   prices: {}
 };
 
+/** Four walls for a rectangular room (length, width, length, width), all the same height. */
+export function wallsFromRoom(length, width, height) {
+  const l = Math.max(0, num(length));
+  const w = Math.max(0, num(width));
+  const h = Math.max(0, num(height));
+  return [
+    { length: l, height: h },
+    { length: w, height: h },
+    { length: l, height: h },
+    { length: w, height: h }
+  ];
+}
+
 /** Core calculation: areas in sq ft and paint in gallons. */
 export function calculate(i) {
   const walls = Array.isArray(i.walls) ? i.walls : [];
